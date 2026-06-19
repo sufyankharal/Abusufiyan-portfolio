@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Sufyan - Mechanical Engineer | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ff6b35;
+            --light-bg: #f5f7fa;
+            --dark-text: #2c3e50;
+            --light-text: #7f8c8d;
+            --white: #ffffff;
+            --border: #e1e8ed;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-desc {
+            color: var(--light-text);
+            font-size: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--dark-text);
+        }
+
+        .about-text strong {
+            color: var(--secondary);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            box-shadow: 0 10px 30px rgba(30, 60, 114, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--dark-text);
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* EXPERIENCE */
+        .exp-timeline {
+            margin-top: 2rem;
+        }
+
+        .exp-item {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .exp-item:hover {
+            box-shadow: 0 10px 30px rgba(30, 60, 114, 0.15);
+            transform: translateX(10px);
+        }
+
+        .exp-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+        }
+
+        .exp-company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-date {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-desc {
+            color: var(--dark-text);
+            line-height: 1.8;
+        }
+
+        /* CERTIFICATIONS */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .cert-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .cert-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .cert-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .cert-issuer {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-date {
+            color: var(--light-text);
+            font-size: 0.85rem;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-box h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-text p {
+            color: var(--light-text);
+        }
+
+        .contact-text a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#" class="logo">⚙️ Abu Sufyan</a>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div>
+            <h1>Abu Sufyan</h1>
+            <p class="tagline">Mechanical Engineer & Technical Specialist</p>
+            <p>Power Plant Operations | Vibration Analysis | Equipment Diagnostics<br>
+            ISO 18436-2 CAT1 Certified | 900MW Power Plant Experience</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn">Get In Touch</a>
+                <a href="https://linkedin.com/in/abusufiyan-mechanical-engineer" target="_blank" class="btn btn-secondary">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="section-desc">Final-year Mechanical Engineer with hands-on operational experience</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>I'm a <strong>Final-year Mechanical Engineer</strong> at Mehran University of Engineering and Technology (MUET) with <strong>5+ months</strong> of hands-on operational experience across <strong>4 professional internships</strong>.</p>
+                    <p>My journey has taken me from the classroom into real industrial environments. I'm <strong>ISO 18436-2 CAT1 Certified</strong> in vibration analysis and proficient in industry-standard CAD tools.</p>
+                    <p>I've worked inside a 900MW power plant, learned equipment diagnostics, and understand that <strong>prevention saves millions in downtime</strong>.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Months Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Internships</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">900MW</div>
+                        <div class="stat-label">Power Plant</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Skills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <p class="section-desc">Industry-standard tools and advanced specializations</p>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🖥️</div>
+                    <h3>CAD & Design</h3>
+                    <ul class="skill-list">
+                        <li>AutoCAD (2D/3D)</li>
+                        <li>SolidWorks (Associate)</li>
+                        <li>ANSYS (FEA)</li>
+                        <li>3D Modeling</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>Power Systems</h3>
+                    <ul class="skill-list">
+                        <li>Power Plant Operations</li>
+                        <li>Turbine Systems</li>
+                        <li>Equipment Diagnostics</li>
+                        <li>Thermal Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔊</div>
+                    <h3>Vibration & Maintenance</h3>
+                    <ul class="skill-list">
+                        <li>Vibration Analysis (CAT1)</li>
+                        <li>Condition Monitoring</li>
+                        <li>Predictive Maintenance</li>
+                        <li>Root Cause Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>Operations</h3>
+                    <ul class="skill-list">
+                        <li>CNC Operations</li>
+                        <li>Manufacturing</li>
+                        <li>Industrial Engineering</li>
+                        <li>Quality Control</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Technical Skills</h3>
+                    <ul class="skill-list">
+                        <li>Technical Documentation</li>
+                        <li>Data Analysis</li>
+                        <li>Report Writing</li>
+                        <li>MS Office</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🏆</div>
+                    <h3>Certifications</h3>
+                    <ul class="skill-list">
+                        <li>ISO 18436-2 CAT1</li>
+                        <li>SolidWorks Associate</li>
+                        <li>Power Plant Operations</li>
+                        <li>Industrial Maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <p class="section-desc">Real-world engineering experience across diverse industries</p>
+
+            <div class="exp-timeline">
+                <div class="exp-item">
+                    <h3>Power Plant Operations Intern</h3>
+                    <div class="exp-company">K-Electric (CEEC) | 900MW Combined-Cycle Power Plant</div>
+                    <div class="exp-date">July 2023 | 1 Month | Karachi, Pakistan</div>
+                    <div class="exp-desc">Gained operational exposure to 900MW CCPP systems. Observed turbine operations, compressor maintenance, and equipment diagnostics. Assisted senior maintenance staff with critical equipment inspections and real-time troubleshooting.</div>
+                </div>
+
+                <div class="exp-item">
+                    <h3>Mechanical Engineering Intern</h3>
+                    <div class="exp-company">IIW - Industrial Engineers & Contractors</div>
+                    <div class="exp-date">June - July 2025 | 1 Month | Karachi, Pakistan</div>
+                    <div class="exp-desc">Applied mechanical engineering across industrial projects. Participated in site inspections and equipment assessments. Collaborated with senior engineers on project coordination and multi-discipline operations.</div>
+                </div>
+
+                <div class="exp-item">
+                    <h3>Mechanical Maintenance Intern</h3>
+                    <div class="exp-company">Al Rahim Textile Industries Limited</div>
+                    <div class="exp-date">January 2026 | 2 Weeks | Karachi, Pakistan</div>
+                    <div class="exp-desc">Supported mechanical maintenance team in textile manufacturing. Observed maintenance procedures and equipment operation. Learned preventive maintenance scheduling in production environments.</div>
+                </div>
+
+                <div class="exp-item">
+                    <h3>Production Department Intern</h3>
+                    <div class="exp-company">OleoCorp (Pvt) Limited</div>
+                    <div class="exp-date">December 2024 - January 2025 | 2 Weeks | Karachi</div>
+                    <div class="exp-desc">Completed production department internship. Observed production workflows and quality control. Demonstrated work ethic and quick learning in manufacturing operations.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+        <div class="container">
+            <h2>Certifications</h2>
+            <p class="section-desc">Industry-recognized credentials</p>
+
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-icon">🔊</div>
+                    <h3>ISO 18436-2 CAT1</h3>
+                    <div class="cert-issuer">Istec International B.V.</div>
+                    <div class="cert-date">Issued: Dec 2025 | Valid: Dec 2030</div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">🖥️</div>
+                    <h3>SolidWorks Associate</h3>
+                    <div class="cert-issuer">Dassault Systèmes</div>
+                    <div class="cert-date">Issued: Sep 2025</div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">⚡</div>
+                    <h3>Power Plant Operations</h3>
+                    <div class="cert-issuer">K-Electric / CEEC</div>
+                    <div class="cert-date">900MW CCPP | 2023</div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">🌍</div>
+                    <h3>MUET Model UN 2026</h3>
+                    <div class="cert-issuer">Mehran University</div>
+                    <div class="cert-date">Organizing Council</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="section-desc">Ready for opportunities in mechanical engineering</p>
+
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:sufyankharal7@gmail.com">sufyankharal7@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p><a href="tel:+923163893436">+92 316 3893436</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Location</h4>
+                            <p>Hyderabad, Sindh, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-text">
+                            <h4>LinkedIn</h4>
+                            <p><a href="https://linkedin.com/in/abusufiyan-mechanical-engineer" target="_blank">View Profile</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-box">
+                    <h3>Send Message</h3>
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>Abu Sufyan</strong> | Mechanical Engineer</p>
+        <p>Power Plant Operations | Vibration Analysis | Equipment Diagnostics</p>
+        <div class="social-icons">
+            <a href="https://linkedin.com/in/abusufiyan-mechanical-engineer" target="_blank" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:sufyankharal7@gmail.com" class="social-icon">
+                <i class="fas fa-envelope"></i>
+            </a>
+            <a href="tel:+923163893436" class="social-icon">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">&copy; 2026 Abu Sufyan. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
